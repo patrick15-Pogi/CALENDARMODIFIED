@@ -1,0 +1,109 @@
+body {
+  background: url('https://source.unsplash.com/1600x900/?watercolor,splash,purple') no-repeat center center fixed;
+  background-size: cover;
+  font-family: Arial, sans-serif;
+}
+.calendar {
+  max-width: 1000px;
+  margin: 20px auto;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  color: #6a4c9c;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 48px;
+  font-weight: bold;
+  color: #6a4c9c;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+.month {
+  background-color: #b497bd;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 15px;
+  margin: 20px auto;
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 0 auto;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+th, td {
+  width: 14.28%;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+}
+th {
+  background-color: #f1e6ff;
+  font-weight: bold;
+  font-family: 'Great Vibes', cursive;
+  color: #6a4c9c;
+  font-size: 18px;
+}
+td {
+  font-family: 'Great Vibes', cursive;
+  color: #6a4c9c;
+  transition: 0.3s;
+  font-size: 14px;
+  background-color: #fdf5ff;
+}
+td:hover {
+  background-color: #f3e5f5;
+  cursor: pointer;
+  transform: scale(1.05);
+}
+td:empty {
+  background-color: white;
+  border: none;
+}
+.weeknum {
+  background-color: #eee;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+}
+.holiday {
+  background-color: #ffcccc !important;
+  font-weight: bold;
+  color: #8b0000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+.btn-month-nav {
+  background-color: #9f7eb3;
+  color: white;
+  border-radius: 50%;
+  padding: 10px 20px;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+}
+.btn-month-nav:hover {
+  background-color: #7f6298;
+}
+.footer-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #6a4c9c;
+  margin-top: 30px;
+  font-weight: bold;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1999 Calendar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container calendar">
+    <h1 class="text-center my-4 title">1999 Calendar</h1>
+
+    <div class="navigation-buttons">
+      <button class="btn-month-nav" onclick="changeMonth(-1)">&#8592; Previous</button>
+      <button class="btn-month-nav" onclick="changeMonth(1)">Next &#8594;</button>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-10 mb-4" id="calendarContainer"></div>
+    </div>
+
+    <div class="footer-text text-center">
+      College of Computer Studies
+    </div>
+  </div>
+
+  <div class="modal fade" id="holidayModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header">
+          <h5 class="modal-title" id="holidayTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="holidayImage" src="" class="img-fluid rounded mb-3" alt="Holiday Image">
+          <p id="holidayDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const months = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    let currentMonth = 0;
+    const currentYear = 1999;
+
+    const holidays = {
+      "1-1": { name: "New Year's Day", 
+      desc: "Celebration of the first day of the year.", 
+      img: "https://s.france24.com/media/display/06c3aa88-a7ed-11ee-8236-005056bf30b7/w:980/p:16x9/Sydney%20New%20Year%202024.JPG" },
+      "1-19": { name: "Eidul-Fitar", 
+      desc: "Muslim festival marking the end of Ramadan.", 
+      img: "https://thumbs.dreamstime.com/b/eid-al-fitar-mubarak-masjid-vector-illustration-fitr-festival-sweets-earlier-two-official-holidays-celebrated-274221883.jpg" },
+      "2-16": { name: "Lunar New Year's Day", 
+      desc: "Celebration of the beginning of the lunar calendar.", 
+      img: "https://elitetraveler.com/wp-content/uploads/sites/8/2021/01/shutterstock_13096870661.jpg" },
+      "2-25": { name: "People Power Anniversary", 
+      desc: "Commemoration of the 1986 EDSA People Power Revolution.", 
+      img: "https://ichef.bbci.co.uk/news/1024/branded_news/8F2E/production/_94845663_038119786.jpg" },
+      "3-28": { name: "Eid al-Adha (Feast of the Sacrifice)", 
+      desc: "Muslim festival commemorating the willingness of Ibrahim to sacrifice his son.", 
+      img: "https://thumbs.dreamstime.com/z/eid-al-adha-feast-sacrifice-holiday-depiction-generative-ai-generative-ai-art-style-interpretation-eid-al-adha-feast-270412100.jpg" },
+      "4-1": { name: "Maundy Thursday", 
+      desc: "Christian commemoration of the Last Supper.", 
+      img: "https://els.org/wp-content/uploads/2023/04/maundythursday23.jpg" },
+      "4-2": { name: "Good Friday", 
+      desc: "Christian commemoration of the crucifixion of Jesus Christ.", 
+      img: "https://static.vecteezy.com/system/resources/previews/018/987/831/original/good-friday-background-with-three-crosses-on-the-mountain-christian-holy-week-concept-design-good-for-banner-greeting-card-template-poster-art-illustration-vector.jpg" },
+      "4-3": { name: "Black Saturday", 
+      desc: "Christian observance of the day Jesus lay in the tomb.", 
+      img: "https://www.usm.edu.ph/wp-content/uploads/2023/04/B606AB35-7A29-4B0A-97C6-2F59D15CFBFA.jpeg" },
+      "4-4": { name: "Easter Sunday", 
+      esc: "Christian celebration of the resurrection of Jesus Christ.", 
+      img: "https://static.vecteezy.com/system/resources/previews/019/900/280/original/happy-easter-sunday-day-illustration-with-jesus-he-is-risen-and-celebration-of-resurrection-for-web-banner-or-landing-page-in-hand-drawn-templates-vector.jpg" },
+      "4-9": { name: "The Day of Valor (Araw ng Kagitingan)", 
+      desc: "Commemoration of the Fall of Bataan in 1942.", 
+      img: "https://images.gmanews.tv/webpics/2018/04/ZZZ_040918_news_2018_04_09_12_19_39.jpg" },
+      "4-17": { name: "Amun Jadid", 
+      desc: "Islamic New Year celebration.", 
+      img: "https://nationaltoday.com/wp-content/uploads/2022/06/Amun-Jadid-1200x834.jpg" },
+      "5-3": { name: "Labor Day", 
+      desc: "Celebration of workers and labor rights.", 
+      img: "http://images.summitmedia-digital.com/spotph/images/2023/04/28/history-of-labor-day-1200-1682647678.jpg" },
+      "6-12": { name: "Independence Day", 
+      desc: "Celebrates Philippine independence from Spain in 1898.", 
+      img: "https://2.bp.blogspot.com/-jJ5ghDadTlA/XtveMy9N3KI/AAAAAAAAH88/WPmPi31_QcEUxX8FRnXTAZBmsTsoPq2igCLcBGAsYHQ/s1600/2020-06_ph-independence_01.jpg" },
+      "6-26": { name: "Maulid un-Nabi", 
+      desc: "Muslim celebration of the Prophet Muhammad's birthday.", 
+      img: "https://img.freepik.com/free-vector/flat-background-islamic-mawlid-al-nabi-holiday-celebration_23-2150635113.jpg" },
+      "8-30": { name: "National Heroes Day", 
+      desc: "Honors the heroes of the Philippines.", 
+      img: "https://tse4.mm.bing.net/th/id/OIP.AyQmeqEFb_2GJRwRyGrx1gHaEK?pid=Api&P=0&h=220" },
+      "11-1": { name: "All Saints' Day", 
+      desc: "Christian celebration honoring all saints.", 
+      img: "https://tse4.mm.bing.net/th/id/OIP.TIZX0d3b0v13nWwsuuzzsAHaE8?pid=Api&P=0&h=220" },
+      "11-2": { name: "All Souls' Day", 
+      desc: "Christian commemoration of the faithful departed.", 
+      img: "https://cdn.britannica.com/35/180535-050-5E521BE5/Candles-cemetery-All-Souls-Day-holiday-Roman.jpg" },
+      "11-6": { name: "Lailatul Isra Wal Mi Raj", 
+      desc: "Muslim observance of Prophet Muhammad’s night journey and ascension.", 
+      img: "https://www.timeanddate.com/c.tadst.com/gfx/750w/isra-miraj-canada.jpg" },
+      "11-30": { name: "Bonifacio Day", 
+      desc: "Birthday of Andrés Bonifacio, a Filipino revolutionary hero.", 
+      img: "https://www.holidayscalendar.com/wp-content/uploads/2016/11/Bonifacio-Day_ss_526705831.jpg" },
+      "12-24": { name: "Christmas Eve", 
+      desc: "The night before Christmas, celebrated with family gatherings.", 
+      img: "https://media.philstar.com/photos/2024/12/23/philippines-christmas-church_2024-12-23_18-05-12.jpg" },
+      "12-25": { name: "Christmas Day", 
+      desc: "The birth of Jesus Christ.", 
+      img: "http://contents.pep.ph/images2/images2/2022/11/10/15cf9b83-1aec-46ab-bf7a-ccdf25ac2b67-1-1668060874.jpg" },
+      "12-30": { name: "Rizal Day", 
+      desc: "Commemorates the execution of José Rizal in 1896.", 
+      img: "https://www.hlimg.com/images/events/738X538/event_1538559870m2.jpg" },
+      "12-31": { name: "New Year's Eve", 
+      desc: "Celebration of the last day of the year.", 
+      img: "https://tse4.mm.bing.net/th/id/OIP.563s4YtlFH5XsDLNxDISLAHaEJ?pid=Api&P=0&h=220" }
+    };
+
+    function generateCalendar(year, monthIndex) {
+      let container = document.getElementById("calendarContainer");
+      container.innerHTML = "";
+
+      let month = months[monthIndex];
+      let firstDay = new Date(year, monthIndex, 1).getDay();
+      let daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+      let calendarHTML = `<div class='month'>${month} ${year}</div>`;
+      calendarHTML += `<table class='table table-bordered'>
+        <thead><tr>
+          <th>Wk</th>`;
+      days.forEach(day => {
+        calendarHTML += `<th>${day}</th>`;
+      });
+      calendarHTML += `</tr></thead><tbody><tr>`;
+
+      let weekNum = 1;
+      calendarHTML += `<td class='weeknum'>${weekNum}</td>`;
+
+      for (let i = 0; i < firstDay; i++) {
+        calendarHTML += "<td></td>";
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        if ((firstDay + day - 1) % 7 === 0 && day !== 1) {
+          calendarHTML += `</tr><tr><td class='weeknum'>${++weekNum}</td>`;
+        }
+
+        let key = `${monthIndex + 1}-${day}`;
+        if (holidays[key]) {
+          calendarHTML += `<td class="holiday" onclick="showHoliday('${key}')">${day}</td>`;
+        } else {
+          calendarHTML += `<td>${day}</td>`;
+        }
+      }
+
+      calendarHTML += "</tr></tbody></table>";
+      container.innerHTML = calendarHTML;
+    }
+
+    function changeMonth(direction) {
+      currentMonth += direction;
+      if (currentMonth < 0) currentMonth = 11;
+      if (currentMonth > 11) currentMonth = 0;
+      generateCalendar(currentYear, currentMonth);
+    }
+
+    function showHoliday(key) {
+      const holiday = holidays[key];
+      document.getElementById("holidayTitle").innerText = holiday.name;
+      document.getElementById("holidayDesc").innerText = holiday.desc;
+      document.getElementById("holidayImage").src = holiday.img;
+      let modal = new bootstrap.Modal(document.getElementById('holidayModal'));
+      modal.show();
+    }
+
+    generateCalendar(currentYear, currentMonth);
+  </script>
+</body>
+</html>
